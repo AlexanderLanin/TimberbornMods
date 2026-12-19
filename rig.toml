@@ -11,6 +11,9 @@ dist_name = "TimberbotAPI-v{version}"
 gh_repo = "abix-/TimberbornMods"
 release_title = "Timberbot API {tag}"
 release_notes = "HTTP API for AI agents to read and control Timberborn."
+clean_dirs = [
+    { dir = "~/Documents/Timberborn/Mods/Timberbot", preserve = ["workshop_data.json", "autoload.json"], preserve_dirs = ["skill"] },
+]
 dist_files = [
     { src = "timberbot/src/bin/Release/netstandard2.1/Timberbot.dll", dst = "Timberbot.dll" },
     { src = "timberbot/src/manifest.json", dst = "manifest.json" },
@@ -19,5 +22,11 @@ dist_files = [
     { src = "timberbot/skill/timberbot.md", dst = "skill/timberbot.md" },
 ]
 sync_dirs = [
-    { src = "docs", dst = "docs" },
+    { src = "docs", dst = "docs", exclude = ["stylesheets"] },
 ]
+
+[[target.timberbot.json_defaults]]
+file = "timberbot/src/settings.json"
+[target.timberbot.json_defaults.set]
+terminal = "wt -d {cwd} --"
+debugEndpointEnabled = false
