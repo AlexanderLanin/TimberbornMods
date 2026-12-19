@@ -1,0 +1,23 @@
+default = "timberbot"
+
+[target.timberbot]
+kind = "command"
+workdir = "timberbot/src"
+build_cmd = "dotnet build -c Release"
+version_file = "timberbot/src/manifest.json"
+dist_format = "zip"
+dist_dir = "dist"
+dist_name = "TimberbotAPI-v{version}"
+gh_repo = "abix-/TimberbornMods"
+release_title = "Timberbot API {tag}"
+release_notes = "HTTP API for AI agents to read and control Timberborn."
+dist_files = [
+    { src = "timberbot/src/bin/Release/netstandard2.1/Timberbot.dll", dst = "Timberbot.dll" },
+    { src = "timberbot/src/manifest.json", dst = "manifest.json" },
+    { src = "timberbot/src/thumbnail.png", dst = "thumbnail.png", optional = true },
+    { src = "timberbot/script/timberbot.py", dst = "timberbot.py" },
+    { src = "timberbot/skill/timberbot.md", dst = "skill/timberbot.md" },
+]
+sync_dirs = [
+    { src = "docs", dst = "docs" },
+]
