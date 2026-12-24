@@ -114,7 +114,17 @@ namespace Timberbot
             }
             else
             {
-                _listener.Prefixes.Add($"http://{addr}:{port}/");
+                // "localhost" on Windows HttpListener binds to ::1 (IPv6) only.
+                // Add both localhost and 127.0.0.1 so IPv4 clients can connect too.
+                if (addr == "localhost")
+                {
+                    _listener.Prefixes.Add($"http://localhost:{port}/");
+                    _listener.Prefixes.Add($"http://127.0.0.1:{port}/");
+                }
+                else
+                {
+                    _listener.Prefixes.Add($"http://{addr}:{port}/");
+                }
                 _listener.Start();
                 TimberbotLog.Info($"listening on {addr}:{port}");
             }

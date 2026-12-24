@@ -97,7 +97,7 @@ namespace Timberbot
             WebhookMgr.CircuitBreakerThreshold = _webhookCircuitBreaker;
             WebhookMgr.MaxPendingEvents = _webhookMaxPendingEvents;
             WebhookMgr.ValidateUrls = _webhookValidateUrls;
-            TimberbotLog.Info($"v0.7.0 port={_httpPort} debug={_debugEnabled} webhooks={_webhooksEnabled} batchMs={_webhookBatchSeconds * 1000:F0} listen={_listenAddress} agentAllowlist={_agentAllowlistEnabled} webhookValidate={_webhookValidateUrls} maxBody={_maxBodyBytes}");
+            TimberbotLog.Info($"v0.7.2 port={_httpPort} debug={_debugEnabled} webhooks={_webhooksEnabled} batchMs={_webhookBatchSeconds * 1000:F0} listen={_listenAddress} agentAllowlist={_agentAllowlistEnabled} webhookValidate={_webhookValidateUrls} maxBody={_maxBodyBytes}");
             Registry.WebhookMgr = WebhookMgr;  // registry pushes webhook events on entity lifecycle
             DebugTool.Service = this;         // debug needs Service reference for endpoint benchmarks
             _eventBus.Register(this);
